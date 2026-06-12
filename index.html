@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | KyyOkotsu 2026</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Typed.js -->
+    <script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;600;700&display=swap');
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: #030712;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030712;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #06b6d4;
+            border-radius: 999px;
+        }
+
+        /* Custom Cursor */
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #06b6d4;
+            border-radius: 50%;
+            position: fixed;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9999;
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+            box-shadow: 0 0 15px #06b6d4;
+        }
+        .custom-cursor-dot {
+            width: 4px;
+            height: 4px;
+            background-color: #06b6d4;
+            border-radius: 50%;
+            position: fixed;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Glassmorphism & Neon Glow */
+        .glass {
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(6, 182, 212, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.6);
+        }
+        .text-neon {
+            text-shadow: 0 0 10px rgba(6, 182, 212, 0.8);
+        }
+
+        /* Background Video Overlay */
+        .video-overlay {
+            background: linear-gradient(to bottom, rgba(3,7,18,0.7), rgba(3,7,18,0.9));
+        }
+
+        /* Floating Hearts */
+        @keyframes floatHeart {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-100px) scale(1.3); opacity: 0; }
+        }
+        .heart-particle {
+            position: absolute;
+            color: #ef4444;
+            pointer-events: none;
+            animation: floatHeart 2s linear forwards;
+        }
+
+        /* Particles Background */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Hide elements on mobile cursor */
+        @media (max-width: 768px) {
+            .custom-cursor, .custom-cursor-dot { display: none; }
+        }
+    </style>
+</head>
+<body class="text-slate-200">
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor" id="custom-cursor"></div>
+    <div class="custom-cursor-dot" id="custom-cursor-dot"></div>
+
+    <!-- Preloading Screen -->
+    <div id="loader" class="fixed inset-0 bg-slate-950 z-[10000] flex flex-col justify-center items-center transition-opacity duration-700">
+        <div class="relative flex items-center justify-center">
+            <div class="w-24 h-24 border-4 border-cyan-500/20 border-t-cyan-500 rounded-full animate-spin"></div>
+            <div class="absolute w-16 h-16 border-4 border-purple-500/20 border-b-purple-500 rounded-full animate-spin [animation-direction:reverse]"></div>
+            <span class="absolute font-orbitron text-xs text-cyan-400 tracking-widest">SYSTEM</span>
+        </div>
+        <div class="mt-4 font-orbitron text-sm tracking-widest text-cyan-400 text-neon animate-pulse">LOADING CORE SISTEM...</div>
+    </div>
+
+    <!-- Fullscreen Video Background -->
+    <div class="fixed inset-0 w-full h-full overflow-hidden z-0">
+        <video class="w-full h-full object-cover" autoplay loop muted playsinline>
+            <source src="https://videotourl.com/videos/1781234612680-14460eab-3379-4f82-b4a0-cbfafec14bdf.mp4" type="video/mp4">
+        </video>
+        <div class="absolute inset-0 video-overlay"></div>
+    </div>
+
+    <!-- Canvas Efek Partikel -->
+    <div id="particles-js"></div>
+
+    <!-- Navigasi Utama -->
+    <header class="fixed top-0 left-0 w-full z-40 bg-slate-950/40 backdrop-blur-md border-b border-cyan-500/10">
+        <nav class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="font-orbitron text-2xl font-black text-cyan-400 text-neon tracking-wider">KyyOkotsu<span class="text-white"></span></a>
+            <div class="hidden md:flex gap-8 text-sm uppercase tracking-widest font-semibold text-slate-300">
+                <a href="#about" class="hover:text-cyan-400 transition-colors">About</a>
+                <a href="#skills" class="hover:text-cyan-400 transition-colors">Skills</a>
+                <a href="#projects" class="hover:text-cyan-400 transition-colors">Projects</a>
+                <a href="#gallery" class="hover:text-cyan-400 transition-colors">Gallery</a>
+                <a href="#bini" class="hover:text-cyan-400 transition-colors">My Bini</a>
+                <a href="#contact" class="hover:text-cyan-400 transition-colors">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Content Wrapper -->
+    <main class="relative z-10 max-w-7xl mx-auto px-6 pt-24">
+
+        <!-- Hero Section -->
+        <section class="min-h-[calc(100vh-6rem)] flex flex-col justify-center items-center text-center py-12">
+            <div class="relative mb-8" data-aos="zoom-in">
+                <div class="absolute inset-0 bg-cyan-500 rounded-full blur-xl opacity-40 animate-pulse"></div>
+                <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=400" alt="Profile" class="w-40 h-40 rounded-full object-cover border-2 border-cyan-400 neon-glow relative z-10">
+            </div>
+            <h1 class="text-5xl md:text-7xl font-black tracking-tight text-white mb-4" data-aos="fade-up" data-aos-delay="200">
+                HI, I AM <span class="text-cyan-400 text-neon">KYY</span>
+            </h1>
+            <div class="h-8 mb-12 text-xl md:text-2xl font-medium tracking-wide text-cyan-300 font-orbitron" data-aos="fade-up" data-aos-delay="400">
+                <span id="typed-text"></span>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-4" data-aos="fade-up" data-aos-delay="600">
+                <a href="#projects" class="px-8 py-3 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-orbitron font-bold tracking-wider rounded-lg transition-all transform hover:-translate-y-1 shadow-lg shadow-cyan-500/20">
+                    EXPLORE TO PROJECT KYY
+                </a>
+                <a href="#contact" class="px-8 py-3 glass border border-cyan-400/50 hover:bg-cyan-500/10 text-cyan-400 font-orbitron font-bold tracking-wider rounded-lg transition-all transform hover:-translate-y-1">
+                    CONTACT ME
+                </a>
+            </div>
+        </section>
+
+        <!-- About Me Section -->
+        <section id="about" class="py-24" data-aos="fade-up">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-black tracking-wider text-white uppercase">/ About Me</h2>
+                <div class="h-1 w-20 bg-cyan-500 mx-auto mt-2 shadow-cyan-400 shadow-sm"></div>
+            </div>
+            <div class="glass p-8 md:p-12 rounded-2xl max-w-4xl mx-auto">
+                <p class="text-lg text-slate-300 leading-relaxed text-center mb-12">
+                    Saya adalah seorang developer kreatif berorientasi masa depan yang fokus memadukan estetika visual mutakhir dengan performa kode tingkat tinggi. Berdedikasi untuk membangun pengalaman digital premium yang responsif, interaktif, dan berkesan.
+                </p>
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                    <div class="p-4 border-r border-cyan-500/10 last:border-0">
+                        <div class="text-3xl md:text-4xl font-bold font-orbitron text-cyan-400 text-neon stat-counter" data-target="45">0</div>
+                        <div class="text-xs uppercase tracking-widest text-slate-400 mt-2">Projects Done</div>
+                    </div>
+                    <div class="p-4 border-r border-cyan-500/10 last:border-0 md:block">
+                        <div class="text-3xl md:text-4xl font-bold font-orbitron text-cyan-400 text-neon stat-counter" data-target="4">0</div>
+                        <div class="text-xs uppercase tracking-widest text-slate-400 mt-2">Years Exp</div>
+                    </div>
+                    <div class="p-4 border-r border-cyan-500/10 last:border-0">
+                        <div class="text-3xl md:text-4xl font-bold font-orbitron text-cyan-400 text-neon stat-counter" data-target="30">0</div>
+                        <div class="text-xs uppercase tracking-widest text-slate-400 mt-2">Happy Clients</div>
+                    </div>
+                    <div class="p-4">
+                        <div class="text-3xl md:text-4xl font-bold font-orbitron text-cyan-400 text-neon stat-counter" data-target="15">0</div>
+                        <div class="text-xs uppercase tracking-widest text-slate-400 mt-2">Tech Stack</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-24" data-aos="fade-up">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-black tracking-wider text-white uppercase">/ Core Skills</h2>
+                <div class="h-1 w-20 bg-cyan-500 mx-auto mt-2"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="glass p-6 rounded-xl">
+                    <div class="flex justify-between mb-2">
+                        <span class="font-orbitron font-bold text-sm tracking-wider">HTML & CSS</span>
+                        <span class="text-cyan-400 font-orbitron text-sm">95%</span>
+                    </div>
+                    <div class="w-full bg-slate-950 h-2 rounded-full overflow-hidden">
+                        <div class="bg-cyan-500 h-full rounded-full transition-all duration-1000 ease-out skill-bar" style="width: 0%" data-width="95%"></div>
+                    </div>
+                </div>
+                <div class="glass p-6 rounded-xl">
+                    <div class="flex justify-between mb-2">
+                        <span class="font-orbitron font-bold text-sm tracking-wider">JAVASCRIPT</span>
+                        <span class="text-cyan-400 font-orbitron text-sm">88%</span>
+                    </div>
+                    <div class="w-full bg-slate-950 h-2 rounded-full overflow-hidden">
+                        <div class="bg-cyan-500 h-full rounded-full transition-all duration-1000 ease-out skill-bar" style="width: 0%" data-width="88%"></div>
+                    </div>
+                </div>
+                <div class="glass p-6 rounded-xl">
+                    <div class="flex justify-between mb-2">
+                        <span class="font-orbitron font-bold text-sm tracking-wider">REACT.JS</span>
+                        <span class="text-cyan-400 font-orbitron text-sm">85%</span>
+                    </div>
+                    <div class="w-full bg-slate-950 h-2 rounded-full overflow-hidden">
+                        <div class="bg-cyan-500 h-full rounded-full transition-all duration-1000 ease-out skill-bar" style="width: 0%" data-width="85%"></div>
+                    </div>
+                </div>
+                <div class="glass p-6 rounded-xl">
+                    <div class="flex justify-between mb-2">
+                        <span class="font-orbitron font-bold text-sm tracking-wider">NODE.JS</span>
+                        <span class="text-cyan-400 font-orbitron text-sm">78%</span>
+                    </div>
+                    <div class="w-full bg-slate-950 h-2 rounded-full overflow-hidden">
+                        <div class="bg-cyan-500 h-full rounded-full transition-all duration-1000 ease-out skill-bar" style="width: 0%" data-width="78%"></div>
+                    </div>
+                </div>
+                <div class="glass p-6 rounded-xl md:col-span-2">
+                    <div class="flex justify-between mb-2">
+                        <span class="font-orbitron font-bold text-sm tracking-wider">UI/UX DESIGN</span>
+                        <span class="text-cyan-400 font-orbitron text-sm">90%</span>
+                    </div>
+                    <div class="w-full bg-slate-950 h-2 rounded-full overflow-hidden">
+                        <div class="bg-cyan-500 h-full rounded-full transition-all duration-1000 ease-out skill-bar" style="width: 0%" data-width="90%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Section -->
+        <section id="projects" class="py-24" data-aos="fade-up">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-black tracking-wider text-white uppercase">/ Projects Archive</h2>
+                <div class="h-1 w-20 bg-cyan-500 mx-auto mt-2"></div>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="glass rounded-xl overflow-hidden group hover:border-cyan-400/50 transition-all flex flex-col justify-between">
+                    <div class="relative overflow-hidden aspect-video">
+                        <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600" alt="Project 1" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-slate-950/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
+                            <a href="#" class="w-10 h-10 rounded-full bg-cyan-500 text-slate-950 flex items-center justify-center font-bold hover:bg-cyan-400"><i class="fas fa-link"></i></a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold hover:bg-slate-700"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-orbitron font-bold text-lg text-white mb-2">Metaverse Portal Dashboard</h3>
+                        <p class="text-sm text-slate-400 mb-4 font-light">Sistem kontrol cerdas berbasis web UI untuk pengelolaan aset virtual masa depan.</p>
+                        <div class="flex gap-4 mt-auto">
+                            <a href="#" class="text-xs font-orbitron font-bold text-cyan-400 hover:underline">VIEW DEMO</a>
+                            <a href="#" class="text-xs font-orbitron font-bold text-slate-400 hover:underline">SOURCE CODE</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass rounded-xl overflow-hidden group hover:border-cyan-400/50 transition-all flex flex-col justify-between">
+                    <div class="relative overflow-hidden aspect-video">
+                        <img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=600" alt="Project 2" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-slate-950/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
+                            <a href="#" class="w-10 h-10 rounded-full bg-cyan-500 text-slate-950 flex items-center justify-center font-bold hover:bg-cyan-400"><i class="fas fa-link"></i></a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold hover:bg-slate-700"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-orbitron font-bold text-lg text-white mb-2">Quantum Cryptography App</h3>
+                        <p class="text-sm text-slate-400 mb-4 font-light">Eksperimen enkripsi ujung-ke-ujung (E2EE) real-time dengan antarmuka siber.</p>
+                        <div class="flex gap-4 mt-auto">
+                            <a href="#" class="text-xs font-orbitron font-bold text-cyan-400 hover:underline">VIEW DEMO</a>
+                            <a href="#" class="text-xs font-orbitron font-bold text-slate-400 hover:underline">SOURCE CODE</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass rounded-xl overflow-hidden group hover:border-cyan-400/50 transition-all flex flex-col justify-between">
+                    <div class="relative overflow-hidden aspect-video">
+                        <img src="https://images.unsplash.com/photo-1614741118887-7a4ee193a5fa?w=600" alt="Project 3" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-slate-950/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
+                            <a href="#" class="w-10 h-10 rounded-full bg-cyan-500 text-slate-950 flex items-center justify-center font-bold hover:bg-cyan-400"><i class="fas fa-link"></i></a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold hover:bg-slate-700"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-orbitron font-bold text-lg text-white mb-2">AI Neural Mesh Network</h3>
+                        <p class="text-sm text-slate-400 mb-4 font-light">Visualisasi node jaringan saraf tiruan interaktif 3D di sisi klien web.</p>
+                        <div class="flex gap-4 mt-auto">
+                            <a href="#" class="text-xs font-orbitron font-bold text-cyan-400 hover:underline">VIEW DEMO</a>
+                            <a href="#" class="text-xs font-orbitron font-bold text-slate-400 hover:underline">SOURCE CODE</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="py-24" data-aos="fade-up">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-black tracking-wider text-white uppercase">/ Visual Gallery</h2>
+                <div class="h-1 w-20 bg-cyan-500 mx-auto mt-2"></div>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="relative rounded-xl overflow-hidden cursor-pointer group h-48 border border-white/5" onclick="openLightbox('https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=800')">
+                    <img src="https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=400" alt="Gallery 1" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                    <div class="absolute inset-0 bg-cyan-500/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"><i class="fas fa-expand text-white text-xl"></i></div>
+                </div>
+                <div class="relative rounded-xl overflow-hidden cursor-pointer group h-48 border border-white/5" onclick="openLightbox('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800')">
+                    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400" alt="Gallery 2" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                    <div class="absolute inset-0 bg-cyan-500/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"><i class="fas fa-expand text-white text-xl"></i></div>
+                </div>
+                <div class="relative rounded-xl overflow-hidden cursor-pointer group h-48 border border-white/5" onclick="openLightbox('https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?w=800')">
+                    <img src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?w=400" alt="Gallery 3" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                    <div class="absolute inset-0 bg-cyan-500/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"><i class="fas fa-expand text-white text-xl"></i></div>
+                </div>
+                <div class="relative rounded-xl overflow-hidden cursor-pointer group h-48 border border-white/5" onclick="openLightbox('https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=800')">
+                    <img src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=400" alt="Gallery 4" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                    <div class="absolute inset-0 bg-cyan-500/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"><i class="fas fa-expand text-white text-xl"></i></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- My Bini Section -->
+        <section id="bini" class="py-24" data-aos="fade-up">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-black tracking-wider text-white uppercase flex items-center justify-center gap-2">
+                    My Justfriend <i class="fas fa-heart text-red-500 animate-pulse"></i>
+                </h2>
+                <div class="h-1 w-20 bg-red-500 mx-auto mt-2 shadow-red-500/50 shadow"></div>
+            </div>
+            
+            <div class="relative max-w-sm mx-auto group" id="bini-card-container">
+                <div class="absolute -inset-1 bg-gradient-to-r from-red-500 via-pink-500 to-purple-500 rounded-2xl blur opacity-30 group-hover:opacity-70 transition duration-1000 group-hover:duration-200"></div>
+                
+                <div class="relative glass bg-slate-950/80 p-6 rounded-2xl border border-red-500/30 flex flex-col items-center">
+                    <div class="w-64 h-64 rounded-xl overflow-hidden border-2 border-pink-500/50 shadow-lg shadow-pink-500/10 mb-4">
+                        <img src="https://i.ibb.co.com/TB5LTzPL/IMG-20260609-WA0086.jpg" alt="IMG-20260609-WA0086" border="0"></a>" border="0"></a>" border="0"></a> border="0"></a>" alt="My Beautiful Wife" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                    </div>
+                    <div class="text-center">
+                        <h3 class="font-orbitron font-black text-xl text-white tracking-widest bg-gradient-to-r from-pink-400 to-red-400 bg-clip-text text-transparent">THE PRINCES</h3>
+                        <p class="text-sm font-light text-slate-300 italic mt-2">"Semoga wanita cantik sepertimu tetap terjaga. Kamulah alasan sistem ini terus berjalan sempurna."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-24" data-aos="fade-up">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-black tracking-wider text-white uppercase">/ Connect System</h2>
+                <div class="h-1 w-20 bg-cyan-500 mx-auto mt-2"></div>
+            </div>
+            <div class="glass p-8 rounded-2xl max-w-xl mx-auto border-cyan-500/20">
+                <form id="contact-form" class="space-y-6">
+                    <div>
+                        <label class="block text-xs uppercase font-orbitron tracking-widest text-cyan-400 mb-2">Name Identifier</label>
+                        <input type="text" required class="w-full bg-slate-950/60 border border-cyan-500/20 rounded-lg px-4 py-3 text-slate-100 focus:outline-none focus:border-cyan-400 transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase font-orbitron tracking-widest text-cyan-400 mb-2">Email Address</label>
+                        <input type="email" required class="w-full bg-slate-950/60 border border-cyan-500/20 rounded-lg px-4 py-3 text-slate-100 focus:outline-none focus:border-cyan-400 transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase font-orbitron tracking-widest text-cyan-400 mb-2">Transmission Message</label>
+                        <textarea rows="4" required class="w-full bg-slate-950/60 border border-cyan-500/20 rounded-lg px-4 py-3 text-slate-100 focus:outline-none focus:border-cyan-400 transition-colors"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-4 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-orbitron font-black tracking-widest rounded-lg transition-all relative overflow-hidden group">
+                        <span class="relative z-10">TRANSMIT MESSAGE</span>
+                        <div class="absolute inset-0 bg-white/20 transform -skew-x-12 translate-x-full group-hover:translate-x-[-100%] transition-transform duration-1000"></div>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-cyan-500/10 bg-slate-950/80 py-8 px-6 mt-12">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <p class="text-sm text-slate-400 font-light font-orbitron tracking-wider">&copy; 2026 KyyOkotsu. ALL RIGHTS RESERVED.</p>
+            <div class="flex gap-6 text-slate-400 text-lg">
+                <a href="#" class="hover:text-cyan-400 transition-colors"><i class="fab fa-github"></i></a>
+                <a href="#" class="hover:text-cyan-400 transition-colors"><i class="fab fa-linkedin"></i></a>
+                <a href="#" class="hover:text-cyan-400 transition-colors"><i class="fab fa-instagram"></i></a>
+            </div>
+            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="w-10 h-10 bg-cyan-500/10 border border-cyan-500/40 rounded-lg flex items-center justify-center text-cyan-400 hover:bg-cyan-500 hover:text-slate-950 transition-all shadow shadow-cyan-400/20">
+                <i class="fas fa-chevron-up"></i>
+            </button>
+        </div>
+    </footer>
+
+    <!-- Lightbox UI Component -->
+    <div id="lightbox" class="fixed inset-0 bg-slate-950/95 z-[20000] hidden flex items-center justify-center p-4 cursor-zoom-out" onclick="closeLightbox()">
+        <img id="lightbox-img" src="" alt="Zoomed" class="max-w-full max-h-[90vh] rounded-lg shadow-2xl border border-white/10">
+    </div>
+
+    <!-- Script Utama -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // Init AOS
+        AOS.init({ duration: 1000, once: false, mirror: true });
+
+        // Loader Screen Handler
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            loader.classList.add('opacity-0');
+            
+            setTimeout(() => {
+                loader.remove();
+            }, 700);
+
+            initStatsCounter();
+            initSkillTrigger();
+        });
+
+        // Custom Cursor Movement
+        const cursor = document.getElementById('custom-cursor');
+        const cursorDot = document.getElementById('custom-cursor-dot');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            cursorDot.style.left = e.clientX + 'px';
+            cursorDot.style.top = e.clientY + 'px';
+        });
+
+        // Typing Animation
+        new Typed('#typed-text', {
+            strings: ['Frontend Developer', 'UI/UX Designer', 'Creative Builder', 'Owner Website', 'Only solo dev', 'Welcome To My Portfolio'],
+            typeSpeed: 60,
+            backSpeed: 40,
+            loop: true
+        });
+
+        // Lightbox Handler
+        function openLightbox(src) {
+            const lb = document.getElementById('lightbox');
+            document.getElementById('lightbox-img').src = src;
+            lb.classList.remove('hidden');
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.add('hidden');
+        }
+
+        // Stats Counter Animation
+        function initStatsCounter() {
+            const counters = document.querySelectorAll('.stat-counter');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                let current = 0;
+                const increment = target / 50;
+                const updateCounter = () => {
+                    if(current < target) {
+                        current += increment;
+                        counter.innerText = Math.ceil(current);
+                        setTimeout(updateCounter, 30);
+                    } else {
+                        counter.innerText = target + "+";
+                    }
+                };
+                updateCounter();
+            });
+        }
+
+        // Skill Bar Animation Trigger
+        function initSkillTrigger() {
+            const skillBars = document.querySelectorAll('.skill-bar');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting) {
+                        const bar = entry.target;
+                        bar.style.width = bar.getAttribute('data-width');
+                    }
+                });
+            }, { threshold: 0.5 });
+            skillBars.forEach(bar => observer.observe(bar));
+        }
+
+        // Romantic Heart Effect Generator
+        const biniCard = document.getElementById('bini-card-container');
+        if(biniCard) {
+            setInterval(() => {
+                const heart = document.createElement('i');
+                heart.className = 'fas fa-heart heart-particle text-xs';
+                heart.style.left = Math.random() * biniCard.clientWidth + 'px';
+                heart.style.top = biniCard.clientHeight - 20 + 'px';
+                heart.style.animationDelay = Math.random() * 0.5 + 's';
+                biniCard.appendChild(heart);
+                setTimeout(() => heart.remove(), 2000);
+            }, 600);
+        }
+
+        // Contact Form Submission Alert
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert("🔒 Secure Data Transmission Successful. Connection established!");
+            e.target.reset();
+        });
+
+        // Configuration Pustaka Particles JS
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 60, "density": { "enable": true, "value_area": 800 } },
+                "color": { "value": "#06b6d4" },
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.2, "random": true },
+                "size": { "value": 3, "random": true },
+                "line_linked": { "enable": true, "distance": 150, "color": "#06b6d4", "opacity": 0.1, "width": 1 },
+                "move": { "enable": true, "speed": 1.5, "direction": "none", "random": true, "straight": false, "out_mode": "out" }
+            },
+            "interactivity": { "detect_on": "canvas", "events": { "onhover": { "enable": false } } },
+            "retina_detect": true
+        });
+    </script>
+</body>
+</html>
